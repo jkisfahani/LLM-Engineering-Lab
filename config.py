@@ -12,8 +12,8 @@ if not API_KEY:
     try:
         import streamlit as st
         API_KEY = st.secrets.get('ONE_X_AI_API_KEY')
-    except Exception:
-        API_KEY = None
+    except Exception as exc:
+        raise RuntimeError(f"Streamlit secrets could not be read: {type(exc).__name__}: {exc}") from exc
 
 BASE_URL = 'https://1xai.ir/v1'
 LLM_MODEL = 'gemini-2.5-flash-lite'
