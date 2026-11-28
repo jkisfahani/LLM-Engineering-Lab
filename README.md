@@ -2,7 +2,7 @@
 
 ## Ethereum AI Research Assistant
 
-A practical learning project exploring Large Language Model (LLM) engineering through 21 experiments, from API integration and prompt engineering to Retrieval-Augmented Generation (RAG), Text-to-SQL, evaluation, and deployment.
+A practical learning project exploring Large Language Model (LLM) engineering through 20 documented experiments, from API integration and prompt engineering to Retrieval-Augmented Generation (RAG), Text-to-SQL, evaluation, and deployment.
 
 ## Project Overview
 
