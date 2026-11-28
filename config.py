@@ -6,6 +6,15 @@ PROJECT_DIR = Path(__file__).resolve().parent
 load_dotenv(PROJECT_DIR / '.env', override=True)
 
 API_KEY = os.getenv('ONE_X_AI_API_KEY')
+
+# Read Streamlit Cloud secrets if the environment variable is unavailable
+if not API_KEY:
+    try:
+        import streamlit as st
+        API_KEY = st.secrets.get('ONE_X_AI_API_KEY')
+    except Exception:
+        API_KEY = None
+
 BASE_URL = 'https://1xai.ir/v1'
 LLM_MODEL = 'gemini-2.5-flash-lite'
 EMBEDDING_MODEL = 'text-embedding-3-small'
@@ -18,4 +27,4 @@ DISTANCE_THRESHOLD = 0.50
 API_TIMEOUT = 30
 
 if not API_KEY:
-    raise ValueError('ONE_X_AI_API_KEY is missing from the .env file.')
+    raise ValueError('ONE_X_AI_API_KEY is missing from environment variables or Streamlit secrets.')
