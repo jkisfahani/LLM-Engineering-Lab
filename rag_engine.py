@@ -1,3 +1,4 @@
+
 import chromadb
 from openai import OpenAI
 
@@ -16,8 +17,12 @@ client = OpenAI(
 
 client_db = chromadb.PersistentClient(path=str(CHROMA_PATH))
 collection = client_db.get_collection(name=COLLECTION_NAME)
-logger.info("ChromaDB path: %s | Collection: %s | Records: %d",
-            CHROMA_PATH, COLLECTION_NAME, collection.count())
+
+logger.info(
+    "ChromaDB path: %s | Collection: %s | Records: %d",
+    CHROMA_PATH, COLLECTION_NAME, collection.count()
+)
+
 
 def ethereum_rag(question):
     if not isinstance(question, str) or not question.strip():
@@ -36,10 +41,11 @@ def ethereum_rag(question):
             query_embeddings=[query_embedding],
             n_results=TOP_K
         )
-logger.info(
-    "Top retrieval results: %s",
-    list(zip(results["ids"][0], results["distances"][0]))
-)
+
+        logger.info(
+            "Top retrieval results: %s",
+            list(zip(results["ids"][0], results["distances"][0]))
+        )
 
         sources = []
         for i, chunk_id in enumerate(results['ids'][0]):
