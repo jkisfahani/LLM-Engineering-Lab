@@ -47,16 +47,16 @@ def ethereum_rag(question):
 
         results = collection.query(
             query_embeddings=[query_embedding],
-            n_results=TOP_K
+            n_results=10
         )
 
         logger.info(
-            "Top retrieval results: %s",
+            "Top 10 retrieval results: %s",
             list(zip(results["ids"][0], results["distances"][0]))
         )
 
         sources = []
-        for i, chunk_id in enumerate(results['ids'][0]):
+        for i, chunk_id in enumerate(results['ids'][0][:TOP_K]):
             distance = results['distances'][0][i]
 
             if distance <= DISTANCE_THRESHOLD:
