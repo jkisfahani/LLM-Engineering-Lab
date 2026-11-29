@@ -33,26 +33,30 @@ logger.info("Gas-specific records: %s", gas_ids)
 
 # Diagnose whether gas-specific records have stored embeddings.
 if gas_ids:
-    gas_records = collection.get(
-        ids=gas_ids,
-        include=["embeddings", "metadatas"]
-    )
+    try:
+        gas_records = collection.get(
+            ids=gas_ids,
+            include=["embeddings", "metadatas"]
+        )
 
-    logger.info(
-        "Gas embedding diagnostics: %s",
-        [
-            (
-                record_id,
-                len(embedding) if embedding is not None else None,
-                metadata
-            )
-            for record_id, embedding, metadata in zip(
-                gas_records["ids"],
-                gas_records["embeddings"],
-                gas_records["metadatas"]
-            )
-        ]
-    )
+        logger.info(
+            "Gas embedding diagnostics: %s",
+            [
+                (
+                    record_id,
+                    len(embedding) if embedding is not None else None,
+                    metadata
+                )
+                for record_id, embedding, metadata in zip(
+                    gas_records["ids"],
+                    gas_records["embeddings"],
+                    gas_records["metadatas"]
+                )
+            ]
+        )
+
+    except Exception:
+        logger.exception("Gas embedding diagnostics failed.")
 else:
     logger.warning("No gas-specific records found in the collection.")
 
