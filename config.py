@@ -25,7 +25,7 @@ CHROMA_PATH = PROJECT_DIR / 'vector_db' / 'chroma_clean'
 COLLECTION_NAME = 'ethereum_documents'
 
 TOP_K = 3
-DISTANCE_THRESHOLD = 0.50
+DISTANCE_THRESHOLD = 0.75
 API_TIMEOUT = 30
 
 if not API_KEY:
