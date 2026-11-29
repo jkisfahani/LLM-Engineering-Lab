@@ -23,6 +23,14 @@ logger.info(
     CHROMA_PATH, COLLECTION_NAME, collection.count()
 )
 
+all_ids = collection.get(include=[])["ids"]
+gas_ids = [
+    item for item in all_ids
+    if item.startswith("ethereum_gas_explainer")
+]
+
+logger.info("Gas-specific records: %s", gas_ids)
+
 
 def ethereum_rag(question):
     if not isinstance(question, str) or not question.strip():
@@ -50,6 +58,7 @@ def ethereum_rag(question):
         sources = []
         for i, chunk_id in enumerate(results['ids'][0]):
             distance = results['distances'][0][i]
+
             if distance <= DISTANCE_THRESHOLD:
                 sources.append({
                     'id': chunk_id,
@@ -89,7 +98,10 @@ def ethereum_rag(question):
         )
 
         answer = response.choices[0].message.content.strip()
-        logger.info('Answer generated successfully. Sources: %d', len(sources))
+        logger.info(
+            'Answer generated successfully. Sources: %d',
+            len(sources)
+        )
 
         return {'answer': answer, 'sources': sources}
 
